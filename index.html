@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ritmos Afro-Brasileiros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ouro:#F2B705; --terracota:#A63C28; --mata:#1E4D2B; --preto:#0C0A08; --branco:#FFFDF7;
+  --bg:#FFFDF7; --fg:#0C0A08;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0C0A08;--fg:#FFFDF7}
+}
+:root[data-theme="dark"]{--bg:#0C0A08;--fg:#FFFDF7}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.05;margin:0}
+p{margin:0 0 1rem;max-width:65ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+
+/* fita de chita: faixa decorativa */
+.fita{height:18px;background:
+  repeating-linear-gradient(90deg,var(--terracota) 0 36px,var(--ouro) 36px 72px,var(--mata) 72px 108px,var(--branco) 108px 144px,var(--preto) 144px 180px)}
+
+/* navegação */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--preto);color:var(--branco);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem clamp(1rem,4vw,3rem);min-height:64px}
+nav strong{font:800 1rem Montserrat,sans-serif;white-space:nowrap}
+nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav a{text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap;padding:.25rem 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--ouro)}
+@media (max-width:640px){nav strong{display:none}}
+
+/* hero */
+.hero{background:var(--preto);color:var(--branco);padding:clamp(4rem,12vw,9rem) clamp(1rem,5vw,4rem) clamp(3rem,8vw,6rem);position:relative;overflow:hidden}
+.hero h1{font-weight:900;font-size:clamp(2.8rem,11vw,8.5rem);letter-spacing:-.03em;max-width:12ch}
+.hero h1 span{display:block}
+.hero h1 span:nth-child(1){color:var(--ouro)}
+.hero h1 span:nth-child(2){color:var(--branco)}
+.hero p{font-size:clamp(1.05rem,2.2vw,1.35rem);margin:1.75rem 0 2rem;max-width:44ch;color:#EDE6D6}
+.sol{position:absolute;right:-8vw;top:-8vw;width:36vw;min-width:220px;aspect-ratio:1;border-radius:50%;
+  background:repeating-radial-gradient(circle,var(--ouro) 0 14px,var(--terracota) 14px 28px);opacity:.9}
+.hero>*{position:relative}
+.hero .sol{position:absolute}
+.btn{display:inline-block;background:var(--ouro);color:var(--preto);font:800 1rem Montserrat,sans-serif;text-decoration:none;
+  padding:1rem 1.75rem;border-radius:999px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-3px);background:var(--branco)}
+
+/* seções */
+section.ritmo{padding:clamp(3.5rem,9vw,7rem) clamp(1rem,5vw,4rem)}
+.wrap{max-width:1120px;margin:0 auto}
+.ritmo h2{font-weight:900;font-size:clamp(2.4rem,7vw,5rem);letter-spacing:-.02em;margin-bottom:.5rem}
+.ritmo .lead{font-size:1.25rem;margin-bottom:3rem}
+.boi{background:var(--terracota);color:var(--branco)}
+.maxixe{background:var(--ouro);color:var(--preto)}
+.carimbo{background:var(--mata);color:var(--branco)}
+
+.blocos{display:grid;gap:2.5rem 4rem;grid-template-columns:1fr}
+@media (min-width:820px){.blocos{grid-template-columns:1fr 1fr}}
+.bloco{border-top:4px solid currentColor;padding-top:1rem}
+.bloco h3{font-size:1.5rem;margin-bottom:.75rem}
+.bloco.largo{grid-column:1/-1}
+
+.personagens{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.personagens li{background:var(--preto);color:var(--branco);padding:1rem 1.25rem;border-radius:4px 22px 4px 22px}
+.personagens b{font-family:Montserrat,sans-serif;color:var(--ouro);display:block}
+
+.linha{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:1rem}
+.linha div{background:var(--preto);color:var(--branco);padding:1.25rem;border-radius:50% 50% 8px 8px / 36% 36% 8px 8px;padding-top:2rem}
+.linha b{font:800 1.2rem Montserrat,sans-serif;color:var(--ouro);display:block;margin-bottom:.25rem}
+
+.instr{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:.5rem 0 1rem}
+.instr li{border:2px solid currentColor;border-radius:999px;padding:.35rem 1rem;font-weight:600}
+
+/* galerias de imagens */
+.galeria{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:3.5rem}
+.foto{margin:0}
+.foto .espaco,.foto img{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px 22px 4px 22px}
+.foto .espaco{border:3px dashed currentColor;font-weight:600;text-align:center;padding:1rem}
+.foto figcaption{font-size:.9rem;margin-top:.5rem}
+
+/* comparativo */
+.comparativo{background:var(--bg);color:var(--fg)}
+.tabela{overflow-x:auto;margin-top:2rem}
+.tabela table{border-collapse:collapse;width:100%;min-width:680px}
+.tabela th,.tabela td{text-align:left;padding:.9rem 1rem;border-bottom:2px solid currentColor;vertical-align:top}
+.tabela thead th{font:800 1.2rem Montserrat,sans-serif}
+.tabela tbody th{font:800 1rem Montserrat,sans-serif}
+
+/* rodapé */
+footer{background:var(--preto);color:var(--branco);padding:3rem clamp(1rem,5vw,4rem)}
+footer h2{font-size:1.5rem;margin-bottom:1rem}
+footer ul{padding-left:1.1rem;max-width:70ch}
+footer li{margin-bottom:.6rem}
+footer small{color:#BDB5A3}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* entrada ao rolar */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navegação principal">
+  <strong>Ritmos Afro-Brasileiros</strong>
+  <ul>
+    <li><a href="#boi">Bumba Meu Boi</a></li>
+    <li><a href="#maxixe">Maxixe</a></li>
+    <li><a href="#carimbo">Carimbó</a></li>
+    <li><a href="#comparativo">Comparativo</a></li>
+    <li><a href="#referencias">Referências</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="sol" aria-hidden="true"></div>
+  <h1><span>Ritmos</span><span>Afro-Brasileiros</span></h1>
+  <p>Projeto acadêmico de valorização da cultura e das manifestações populares do Brasil.</p>
+  <a class="btn" href="#boi">Explorar Ritmos</a>
+</header>
+<div class="fita" aria-hidden="true"></div>
+
+<main>
+<!-- BUMBA MEU BOI -->
+<section class="ritmo boi" id="boi" aria-labelledby="t-boi">
+  <div class="wrap">
+    <h2 id="t-boi" class="reveal">Bumba Meu Boi</h2>
+    <p class="lead reveal">Um auto popular em que música, dança e teatro se encontram em torno de um boi que morre e ressuscita.</p>
+    <div class="blocos">
+      <div class="bloco reveal">
+        <h3>Origem e história</h3>
+        <p>Surgiu no Brasil colonial, ligado ao ciclo do gado, e teve forte expansão no Maranhão. É fruto da miscigenação cultural entre influências africanas, indígenas e portuguesas.</p>
+      </div>
+      <div class="bloco reveal">
+        <h3>Influências culturais</h3>
+        <p>A presença africana aparece na percussão e na dança. A indígena, nos saberes maranhenses. A portuguesa, no catolicismo popular, com as festas de São João, São Pedro e São Marçal. Há ainda relação com religiões de matriz africana, como o Tambor de Mina e o Terecô.</p>
+      </div>
+      <div class="bloco reveal">
+        <h3>Ritmo e dança</h3>
+        <p>A percussão é marcante e usa instrumentos como:</p>
+        <ul class="instr">
+          <li>Matracas</li><li>Pandeirões</li><li>Tambores de onça</li><li>Apitos</li>
+        </ul>
+        <p>As toadas conduzem os giros ao redor do Boi, que é movimentado pelo “miolo”, a pessoa que dança sob a armação.</p>
+      </div>
+      <div class="bloco reveal">
+        <h3>O drama</h3>
+        <p>Mãe Catirina deseja comer a língua do boi preferido do patrão, e Pai Francisco o mata para atender ao pedido. O boi é então ressuscitado por doutores e pajés, e a festa recomeça.</p>
+      </div>
+      <div class="bloco largo reveal">
+        <h3>Personagens e elementos</h3>
+        <ul class="personagens">
+          <li><b>Mãe Catirina e Pai Francisco</b>O casal que move o drama.</li>
+          <li><b>O Amo</b>Quem canta e conduz o grupo.</li>
+          <li><b>Vaqueiros</b>Guardam e acompanham o Boi.</li>
+          <li><b>Índias</b>Dançam e compõem o cortejo.</li>
+          <li><b>Cazumbá</b>Figura mascarada, de aspecto misterioso.</li>
+          <li><b>Doutores e Pajés</b>Ressuscitam o Boi.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="galeria reveal" role="group" aria-label="Galeria de imagens do Bumba Meu Boi">
+      <figure class="foto"><img src="imagens/boi.jpg" alt="Boi enfeitado com capa de lantejoulas dançando em festa junina" loading="lazy"><figcaption>O Boi em cortejo</figcaption></figure>
+      <figure class="foto"><img src="imagens/pandeirao.jpg" alt="Brincante tocando pandeirão durante a festa do Bumba Meu Boi" loading="lazy"><figcaption>Pandeirões</figcaption></figure>
+      <figure class="foto"><img src="imagens/mae.jpg" alt="Casal de brincantes com trajes vermelhos bordados e chapéu de fitas" loading="lazy" style="object-position:50% 40%"><figcaption>Mãe Catirina e Pai Francisco</figcaption></figure>
+    </div>
+  </div>
+</section>
+<div class="fita" aria-hidden="true"></div>
+
+<!-- MAXIXE -->
+<section class="ritmo maxixe" id="maxixe" aria-labelledby="t-maxixe">
+  <div class="wrap">
+    <h2 id="t-maxixe" class="reveal">Maxixe</h2>
+    <p class="lead reveal">A primeira dança urbana genuinamente brasileira, que escandalizou o Rio de Janeiro.</p>
+    <div class="blocos">
+      <div class="bloco reveal">
+        <h3>Origem e história</h3>
+        <p>Surgiu no final do século XIX, no Rio de Janeiro. É considerada uma das primeiras danças urbanas genuinamente brasileiras. Chocou a sociedade da época com seus movimentos próximos e ousados.</p>
+      </div>
+      <div class="bloco reveal">
+        <h3>Influências musicais</h3>
+        <p>Mistura a polca europeia, a habanera cubana e o lundu afro-brasileiro. Teve forte influência no desenvolvimento do choro e do samba urbano, e é reconhecido pelo IPHAN.</p>
+      </div>
+      <div class="bloco largo reveal">
+        <h3>Três raízes, um ritmo novo</h3>
+        <div class="linha">
+          <div><b>Polca</b>Origem europeia</div>
+          <div><b>Habanera</b>Origem cubana</div>
+          <div><b>Lundu</b>Origem afro-brasileira</div>
+        </div>
+      </div>
+    </div>
+    <div class="galeria reveal" role="group" aria-label="Galeria de imagens do Maxixe">
+      <figure class="foto"><img src="imagens/maxixe.jpg" alt="Desenho a bico de pena de um casal dançando o maxixe" loading="lazy" style="object-fit:contain;background:#FFFDF7"><figcaption>Casais dançando o maxixe</figcaption></figure>
+      <figure class="foto"><img src="imagens/rj.jpg" alt="Fotografia antiga do Rio de Janeiro no século XIX" loading="lazy" style="object-position:50% 35%"><figcaption>O Rio de Janeiro do século XIX</figcaption></figure>
+      <figure class="foto"><img src="imagens/lundu.jpg" alt="Gravura colorida de época com uma dança de lundu ao redor da fogueira" loading="lazy"><figcaption>Lundu</figcaption></figure>
+    </div>
+  </div>
+</section>
+<div class="fita" aria-hidden="true"></div>
+
+<!-- CARIMBÓ -->
+<section class="ritmo carimbo" id="carimbo" aria-labelledby="t-carimbo">
+  <div class="wrap">
+    <h2 id="t-carimbo" class="reveal">Carimbó</h2>
+    <p class="lead reveal">O tambor da Amazônia paraense, dançado em roda e de pés descalços.</p>
+    <div class="blocos">
+      <div class="bloco reveal">
+        <h3>Origem e história</h3>
+        <p>Manifestação tradicional do Pará, na Região Norte, nascida da união de matrizes indígenas, africanas e ibéricas. O nome vem do tambor “curimbó”. Em 2014, o IPHAN o reconheceu como Patrimônio Cultural Imaterial do Brasil.</p>
+      </div>
+      <div class="bloco reveal">
+        <h3>Instrumentos</h3>
+        <ul class="instr">
+          <li>Curimbós</li><li>Maracas</li><li>Reco-reco</li><li>Banjo amazônico</li>
+        </ul>
+      </div>
+      <div class="bloco reveal">
+        <h3>Vestimentas</h3>
+        <p>As mulheres usam saias longas, rodadas e floridas. Os homens vestem calças brancas e camisas floridas. Todos dançam descalços.</p>
+      </div>
+      <div class="bloco reveal">
+        <h3>Importância cultural</h3>
+        <p>É símbolo da identidade amazônica e preserva saberes ancestrais. Influenciou fortemente a música moderna brasileira, em gêneros como a guitarrada e a lambada-carimbó.</p>
+      </div>
+    </div>
+    <div class="galeria reveal" role="group" aria-label="Galeria de imagens do Carimbó">
+      <figure class="foto"><img src="imagens/carimbo.jpg" alt="Roda de carimbó com dançarinos descalços e roupas floridas" loading="lazy"><figcaption>Roda de carimbó</figcaption></figure>
+      <figure class="foto"><img src="imagens/banjo.jpg" alt="Dois banjos amazônicos expostos em suportes" loading="lazy" style="object-position:50% 60%"><figcaption>Banjo amazônico</figcaption></figure>
+      <figure class="foto"><img src="imagens/saia.jpg" alt="Dançarina girando a saia rodada colorida do carimbó" loading="lazy" style="object-position:50% 30%"><figcaption>Saias rodadas e camisas floridas</figcaption></figure>
+    </div>
+  </div>
+</section>
+<div class="fita" aria-hidden="true"></div>
+
+<!-- COMPARATIVO -->
+<section class="ritmo comparativo" id="comparativo" aria-labelledby="t-comp">
+  <div class="wrap">
+    <h2 id="t-comp" class="reveal">Lado a lado</h2>
+    <p class="lead reveal">Três ritmos, três regiões e muitas raízes em comum.</p>
+    <div class="tabela reveal">
+      <table>
+        <thead>
+          <tr><th scope="col"><span class="sr">Aspecto</span></th><th scope="col">Bumba Meu Boi</th><th scope="col">Maxixe</th><th scope="col">Carimbó</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Região</th><td>Maranhão, com forte expansão</td><td>Rio de Janeiro</td><td>Pará, na Região Norte</td></tr>
+          <tr><th scope="row">Raízes</th><td>Africanas, indígenas e portuguesas</td><td>Polca europeia, habanera cubana e lundu afro-brasileiro</td><td>Indígenas, africanas e ibéricas</td></tr>
+          <tr><th scope="row">Marca principal</th><td>Auto popular com drama e um boi que ressuscita</td><td>Dança urbana que chocou a sociedade do século XIX</td><td>Dança de roda ao som do curimbó, de pés descalços</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="fita" aria-hidden="true"></div>
+<footer id="referencias">
+  <h2>Referências</h2>
+  <ul>
+    <li>Secretaria de Estado do Turismo do Maranhão.</li>
+    <li>Instituto do Patrimônio Histórico e Artístico Nacional (IPHAN).</li>
+    <li>Organização das Nações Unidas para a Educação, a Ciência e a Cultura (UNESCO).</li>
+  </ul>
+  <small>Trabalho acadêmico desenvolvido por Everson, Juliano, Mariane, Pablo e Yan.</small>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+  var io=new IntersectionObserver(function(list){
+    list.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}});
+  },{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
